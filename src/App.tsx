@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Zap } from 'lucide-react';
 import { SynapseSection } from './components/SynapseSection';
 import { RanServices } from './components/RanServices';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
 
 const LIGHT_IMG = '/images/hero-light.webp';
 const DARK_IMG = '/images/hero-dark.webp';
@@ -182,6 +184,11 @@ export default function App() {
     <SynapseSection />
 
     <RanServices />
+
+    <div className="ran-services">
+      <ContactSection />
+      <Footer />
+    </div>
     </>
   );
 }

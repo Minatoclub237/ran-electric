@@ -1152,3 +1152,47 @@ body.light-theme .hero-footer {
   mask-composite: exclude;
   pointer-events: none;
 }
+
+/* ================================================================== */
+/* Contact section + Footer                                           */
+/* ================================================================== */
+.contact-section {
+  background: radial-gradient(120% 90% at 50% 0%, #0c0918 0%, #050409 55%, #000 100%);
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 70px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.contact-send {
+  background: linear-gradient(90deg, #6d5efc 0%, #a855f7 50%, #e15bd6 100%);
+  box-shadow: 0 12px 34px -10px rgba(139, 92, 246, 0.55);
+  transition: box-shadow 0.3s ease, filter 0.3s ease, transform 0.1s ease;
+}
+
+.contact-send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.contact-send:hover {
+  box-shadow: 0 16px 44px -8px rgba(168, 85, 247, 0.7);
+  filter: brightness(1.06);
+}
+
+.contact-send:hover::after {
+  transform: translateX(120%);
+}
+
+.site-footer {
+  background: #030308;
+}
