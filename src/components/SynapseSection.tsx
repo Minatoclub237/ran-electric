@@ -72,6 +72,7 @@ export function SynapseSection() {
   const entranceStartRef = useRef(0);
   const isSeekingRef = useRef(false);
   const nextSeekTimeRef = useRef<number | null>(null);
+  const isMobileRef = useRef(false);
 
   const handleSeeking = () => {
     isSeekingRef.current = true;
@@ -91,9 +92,21 @@ export function SynapseSection() {
 
   useEffect(() => {
     const video = videoRef.current;
+    // Mobile / touch browsers (esp. iOS Safari) do NOT paint a paused video that
+    // is only being seeked, so scroll-scrubbing renders blank. On those devices
+    // play the clip as a looping background instead; desktop keeps the scrub.
+    const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    isMobileRef.current = isMobile;
     if (video) {
-      video.autoplay = false;
-      video.pause();
+      if (isMobile) {
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.autoplay = false;
+        video.pause();
+      }
     }
 
     let rafId = 0;
@@ -149,7 +162,10 @@ export function SynapseSection() {
           video.style.transform = `scale(${scaleVal * entranceZoom})`;
           video.style.opacity = String(entranceOpacity);
 
-          if (video.readyState >= 1 && video.duration > 0) {
+          if (isMobileRef.current) {
+            // Keep the looping background playing (resume if the browser paused it).
+            if (video.paused) video.play().catch(() => {});
+          } else if (video.readyState >= 1 && video.duration > 0) {
             const targetTime = clamp(smooth * video.duration, 0, video.duration);
             if (Math.abs(video.currentTime - targetTime) > 0.008) {
               if (!isSeekingRef.current && !video.seeking) {
