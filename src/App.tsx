@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Zap } from 'lucide-react';
 import { SynapseSection } from './components/SynapseSection';
 import { RanServices } from './components/RanServices';
 import { ContactSection } from './components/ContactSection';
@@ -9,14 +8,14 @@ const LIGHT_IMG = '/images/hero-light.webp';
 const DARK_IMG = '/images/hero-dark.webp';
 
 const PARTNERS = [
-  { src: '/logos/eiffage.png', alt: 'Eiffage Construction' },
-  { src: '/logos/sovec.png', alt: 'Sovec Entreprises' },
-  { src: '/logos/vincentz.png', alt: 'Groupe Vincentz' },
-  { src: '/logos/schneider.png', alt: 'Schneider Electric' },
-  { src: '/logos/abb.png', alt: 'ABB' },
-  { src: '/logos/hager.png', alt: 'Hager' },
-  { src: '/logos/michaud.png', alt: 'Michaud' },
-  { src: '/logos/septam.png', alt: 'Septam' },
+  { src: '/logos/eiffage.webp', alt: 'Eiffage Construction' },
+  { src: '/logos/sovec.webp', alt: 'Sovec Entreprises' },
+  { src: '/logos/vincentz.webp', alt: 'Groupe Vincentz' },
+  { src: '/logos/schneider.webp', alt: 'Schneider Electric' },
+  { src: '/logos/abb.webp', alt: 'ABB' },
+  { src: '/logos/hager.webp', alt: 'Hager' },
+  { src: '/logos/michaud.webp', alt: 'Michaud' },
+  { src: '/logos/septam.webp', alt: 'Septam' },
 ];
 
 export default function App() {
@@ -96,7 +95,15 @@ export default function App() {
       
       <nav id="navbar-id" className="navbar">
         <div id="logo-container-id" className="logo-container">
-          <Zap id="logo-icon" className="logo" size={32} strokeWidth={2} />
+          <img
+            id="logo-mark"
+            className="logo-mark"
+            src="/logo-mark.webp"
+            alt="Ran Electric"
+            width={44}
+            height={44}
+            decoding="async"
+          />
           <span id="brand-name-id" className="brand-name">Ran Electric</span>
         </div>
 
