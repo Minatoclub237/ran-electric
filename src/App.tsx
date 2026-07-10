@@ -4,6 +4,17 @@ import { Zap } from 'lucide-react';
 const LIGHT_IMG = '/images/hero-light.webp';
 const DARK_IMG = '/images/hero-dark.webp';
 
+const PARTNERS = [
+  { src: '/logos/eiffage.png', alt: 'Eiffage Construction' },
+  { src: '/logos/sovec.png', alt: 'Sovec Entreprises' },
+  { src: '/logos/vincentz.png', alt: 'Groupe Vincentz' },
+  { src: '/logos/schneider.png', alt: 'Schneider Electric' },
+  { src: '/logos/abb.png', alt: 'ABB' },
+  { src: '/logos/hager.png', alt: 'Hager' },
+  { src: '/logos/michaud.png', alt: 'Michaud' },
+  { src: '/logos/septam.png', alt: 'Septam' },
+];
+
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(true);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -70,6 +81,7 @@ export default function App() {
   };
 
   return (
+    <>
     <div id="hero-section" className="hero">
       <div id="top-overlay" className="blur-overlay blur-overlay-top"></div>
       <div id="bottom-overlay" className="blur-overlay blur-overlay-bottom"></div>
@@ -146,5 +158,25 @@ export default function App() {
         </p>
       </div>
     </div>
+
+    <section id="partners-section" className="partners" aria-label="Nos partenaires">
+      <p className="partners-label">Nos partenaires &amp; fabricants</p>
+      <div className="marquee">
+        <div className="marquee-track">
+          {[...PARTNERS, ...PARTNERS].map((p, i) => (
+            <img
+              key={i}
+              className="partner-logo"
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              draggable={false}
+              aria-hidden={i >= PARTNERS.length}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   );
 }
