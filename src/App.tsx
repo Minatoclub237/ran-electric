@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Zap } from 'lucide-react';
+import { SynapseSection } from './components/SynapseSection';
 
 const LIGHT_IMG = '/images/hero-light.webp';
 const DARK_IMG = '/images/hero-dark.webp';
@@ -176,6 +177,8 @@ export default function App() {
         </div>
       </div>
     </section>
+
+    <SynapseSection />
     </>
   );
 }

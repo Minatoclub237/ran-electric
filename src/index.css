@@ -630,3 +630,382 @@ body.light-theme .hero-footer {
     margin-right: clamp(24px, 4vw, 48px);
   }
 }
+
+/* ================================================================== */
+/* Synapse section — scroll-scrubbed video + cinematic savoir-faire   */
+/* Fully namespaced so it never touches the hero / partners styling.  */
+/* ================================================================== */
+.synapse {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  /* Contain internal transform/full-bleed overflow without creating a scroll
+     container (which would break the sticky video). */
+  overflow-x: clip;
+}
+
+.synapse,
+.synapse *,
+.synapse *::before,
+.synapse *::after {
+  font-family: "Space Mono", ui-monospace, monospace;
+}
+
+/* Sticky video background — pinned only while this section is in view */
+.synapse-bg {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  background: #000;
+  user-select: none;
+}
+
+.synapse-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, filter, opacity;
+}
+
+.synapse-bottom-blur {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #000);
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent);
+  mask-image: linear-gradient(to top, #000 50%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Content overlaid on the pinned video via a matching negative margin */
+.synapse-content {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 72px 2rem 144px;
+  pointer-events: auto;
+}
+
+.synapse-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* Hero */
+.synapse-hero {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.1s linear, transform 0.1s linear;
+  will-change: opacity, transform;
+}
+
+.synapse-hero-inner {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.synapse-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  width: 100%;
+}
+
+.synapse-hero-grid-bottom {
+  margin-top: auto;
+  padding-top: 48px;
+  align-items: end;
+}
+
+.synapse-hero-title {
+  font-weight: 300;
+  font-size: clamp(50px, 8vw, 100px);
+  color: #fff;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.synapse-hero-title-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.synapse-hero-desc {
+  max-width: 480px;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.625;
+  transition: opacity 0.1s linear, transform 0.1s linear;
+}
+
+.synapse-desc-p2 {
+  margin-top: 1rem;
+}
+
+.synapse .scramble-line {
+  display: inline-block;
+}
+
+/* Cinematic 3D paragraph + services */
+.synapse-cinematic {
+  position: relative;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 96px 24px 128px;
+  perspective: 400px;
+  pointer-events: none;
+}
+
+.synapse-cinematic-inner {
+  transform-style: preserve-3d;
+  text-align: center;
+  transition: opacity 0.05s linear;
+  will-change: opacity, transform;
+}
+
+.synapse-cinematic-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.synapse-cinematic-inner h2 {
+  font-weight: 400;
+  font-size: clamp(22px, 3.5vw, 42px);
+  color: #fff;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  user-select: none;
+  padding: 0 24px;
+}
+
+.synapse-cinematic-copy p {
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.synapse-services {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  text-align: left;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  pointer-events: auto;
+}
+
+.synapse-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  transition: background 0.2s ease;
+}
+
+.synapse-service:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.synapse-service-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #fff;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.synapse-service-label {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(12px, 1.4vw, 14px);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+/* Stats carousel */
+.synapse-stats {
+  width: 100%;
+  position: relative;
+  margin-top: 64px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.synapse-stats.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.synapse .stat-card-outer {
+  padding: 6px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 480px;
+  width: 380px;
+  max-width: 85vw;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.synapse .stat-card-inner {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 23px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.synapse .stat-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.synapse .stat-value {
+  font-size: clamp(60px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #fff;
+  line-height: 1;
+  margin-top: 24px;
+}
+
+.synapse .stat-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.synapse .stat-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.synapse .stat-detail .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.synapse .stat-footer {
+  padding: 12px 24px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .synapse-services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .synapse-content {
+    padding: 56px 16px 120px;
+  }
+  .synapse-hero-grid,
+  .synapse-hero-grid-bottom {
+    grid-template-columns: 1fr;
+  }
+  .synapse-hero-title-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .synapse-hero-desc {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .synapse-cinematic {
+    padding: 64px 16px 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synapse-video {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .synapse-hero,
+  .synapse-cinematic-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
