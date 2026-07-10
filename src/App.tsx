@@ -121,10 +121,7 @@ export default function App() {
       
       <div id="hero-content-id" className="hero-content">
         <h1 id="hero-title-id" className="hero-title">
-          0 € de facture d’électricité
-          <br />
-          <span id="title-accent-id" className="title-accent">pendant les</span>
-          {' '}7 prochaines années
+          Sous-traitance spécialisée en électricité générale pour professionnels, grands groupes, promoteurs immobiliers et cabinet d’architecture.
         </h1>
         
         <div id="theme-toggle-id" className="theme-toggle">
@@ -154,7 +151,7 @@ export default function App() {
         </div>
         
         <p id="hero-footer-id" className="hero-footer">
-          Oubliez le marché de l’énergie, la météo et les saisons : notre Smart Controller vous garantit zéro facture d’électricité pendant sept ans.
+          Ran Electric, entreprise d’électricité générale en Alsace assure depuis des années des travaux d’électricité de sous-traitance spécialisées.
         </p>
       </div>
     </div>
