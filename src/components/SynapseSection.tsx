@@ -72,7 +72,6 @@ export function SynapseSection() {
   const entranceStartRef = useRef(0);
   const isSeekingRef = useRef(false);
   const nextSeekTimeRef = useRef<number | null>(null);
-  const isMobileRef = useRef(false);
 
   const handleSeeking = () => {
     isSeekingRef.current = true;
@@ -92,21 +91,40 @@ export function SynapseSection() {
 
   useEffect(() => {
     const video = videoRef.current;
-    // Mobile / touch browsers (esp. iOS Safari) do NOT paint a paused video that
-    // is only being seeked, so scroll-scrubbing renders blank. On those devices
-    // play the clip as a looping background instead; desktop keeps the scrub.
-    const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-    isMobileRef.current = isMobile;
+    let cleanupGestures = () => {};
+
     if (video) {
-      if (isMobile) {
-        video.autoplay = true;
-        video.loop = true;
-        video.muted = true;
-        video.play().catch(() => {});
-      } else {
-        video.autoplay = false;
-        video.pause();
-      }
+      video.autoplay = false;
+      video.muted = true;
+      video.playsInline = true;
+
+      // Scroll-scrubbing sets currentTime on a PAUSED video. Desktop paints
+      // seeked frames fine, but mobile browsers (esp. iOS Safari) won't render
+      // a video that was never played — so we "prime" it with a brief play/pause.
+      // iOS only allows play() inside a user gesture, hence the gesture listeners.
+      const prime = () => {
+        const pr = video.play();
+        if (pr && typeof pr.then === 'function') {
+          pr.then(() => video.pause()).catch(() => {});
+        } else {
+          try { video.pause(); } catch { /* noop */ }
+        }
+      };
+
+      prime(); // works on desktop + Android (muted autoplay is allowed)
+
+      const onGesture = () => {
+        prime();
+        cleanupGestures();
+      };
+      window.addEventListener('touchstart', onGesture, { passive: true });
+      window.addEventListener('pointerdown', onGesture);
+      window.addEventListener('scroll', onGesture, { passive: true });
+      cleanupGestures = () => {
+        window.removeEventListener('touchstart', onGesture);
+        window.removeEventListener('pointerdown', onGesture);
+        window.removeEventListener('scroll', onGesture);
+      };
     }
 
     let rafId = 0;
@@ -162,10 +180,7 @@ export function SynapseSection() {
           video.style.transform = `scale(${scaleVal * entranceZoom})`;
           video.style.opacity = String(entranceOpacity);
 
-          if (isMobileRef.current) {
-            // Keep the looping background playing (resume if the browser paused it).
-            if (video.paused) video.play().catch(() => {});
-          } else if (video.readyState >= 1 && video.duration > 0) {
+          if (video.readyState >= 1 && video.duration > 0) {
             const targetTime = clamp(smooth * video.duration, 0, video.duration);
             if (Math.abs(video.currentTime - targetTime) > 0.008) {
               if (!isSeekingRef.current && !video.seeking) {
@@ -210,7 +225,10 @@ export function SynapseSection() {
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanupGestures();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
