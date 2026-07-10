@@ -1,0 +1,150 @@
+import { useState, useEffect, useRef } from 'react';
+import { Zap } from 'lucide-react';
+
+const LIGHT_IMG = '/images/hero-light.webp';
+const DARK_IMG = '/images/hero-dark.webp';
+
+export default function App() {
+  const [isDark, setIsDark] = useState<boolean>(true);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+  const bgFrontRef = useRef<HTMLDivElement | null>(null);
+  const bgBackRef = useRef<HTMLDivElement | null>(null);
+  const animatingRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (isDark) {
+      document.body.classList.remove('light-theme');
+    } else {
+      document.body.classList.add('light-theme');
+    }
+  }, [isDark]);
+
+  useEffect(() => {
+    if (bgFrontRef.current) {
+      bgFrontRef.current.style.backgroundImage = `url(${DARK_IMG})`;
+    }
+    if (bgBackRef.current) {
+      bgBackRef.current.style.backgroundImage = `url(${DARK_IMG})`;
+    }
+
+    // Preload + decode both hero images so the first theme switch is instant
+    // instead of stuttering while the 3.8 MB opposite image is fetched.
+    [LIGHT_IMG, DARK_IMG].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  }, []);
+
+  const toggleTheme = (toDark: boolean) => {
+    if (isDark === toDark || animatingRef.current) {
+      return;
+    }
+    animatingRef.current = true;
+
+    const targetImg = toDark ? DARK_IMG : LIGHT_IMG;
+
+    if (bgBackRef.current) {
+      bgBackRef.current.style.backgroundImage = `url(${targetImg})`;
+    }
+
+    if (bgFrontRef.current) {
+      bgFrontRef.current.classList.add('pull-down');
+    }
+
+    setTimeout(() => {
+      setIsDark(toDark);
+      if (bgFrontRef.current) {
+        bgFrontRef.current.style.backgroundImage = `url(${targetImg})`;
+      }
+      setTimeout(() => {
+        if (bgFrontRef.current) {
+          bgFrontRef.current.classList.remove('pull-down');
+        }
+        animatingRef.current = false;
+      }, 30);
+    }, 300);
+  };
+
+  return (
+    <div id="hero-section" className="hero">
+      <div id="top-overlay" className="blur-overlay blur-overlay-top"></div>
+      <div id="bottom-overlay" className="blur-overlay blur-overlay-bottom"></div>
+      <div id="bg-wrapper" className="hero-bg-wrapper">
+        <div id="bg-back-div" ref={bgBackRef} className="hero-bg bg-back"></div>
+        <div id="bg-front-div" ref={bgFrontRef} className="hero-bg bg-front"></div>
+      </div>
+      
+      <nav id="navbar-id" className="navbar">
+        <div id="logo-container-id" className="logo-container">
+          <Zap id="logo-icon" className="logo" size={32} strokeWidth={2} />
+          <span id="brand-name-id" className="brand-name">Ran Electric</span>
+        </div>
+
+        <div id="nav-links-id" className={`nav-links ${menuOpen ? 'active' : ''}`}>
+          <a id="nav-link-works" href="#">Comment ça marche</a>
+          <a id="nav-link-cases" href="#">Nos réalisations</a>
+          <a id="nav-link-about" href="#">À propos</a>
+          <a id="nav-link-careers" href="#">Carrières</a>
+          <a id="nav-link-resources" href="#">Ressources</a>
+          <a id="nav-link-customers" href="#">Clients</a>
+          <button id="cta-drawer" className="cta-button drawer-cta">Devis instantané</button>
+        </div>
+
+        <button id="cta-navbar" className="cta-button nav-cta">Devis instantané</button>
+        
+        <div 
+          id="hamburger-id" 
+          className={`hamburger ${menuOpen ? 'active' : ''}`} 
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+      
+      <div id="hero-content-id" className="hero-content">
+        <h1 id="hero-title-id" className="hero-title">
+          0 € de facture d’électricité
+          <br />
+          <span id="title-accent-id" className="title-accent">pendant les</span>
+          {' '}7 prochaines années
+        </h1>
+        
+        <div id="theme-toggle-id" className="theme-toggle">
+          <div 
+            id="toggle-indicator-id" 
+            className="toggle-indicator" 
+            style={{ 
+              transform: isDark ? 'translateX(calc(100% + 4px))' : 'translateX(0)' 
+            }}
+          ></div>
+          <button 
+            id="toggle-btn-morning" 
+            className={`toggle-btn ${!isDark ? 'active' : ''}`} 
+            onClick={() => toggleTheme(false)}
+          >
+            <span id="morning-label" className="label">Jour</span>
+            <span id="morning-subtext" className="subtext">0 € d’électricité</span>
+          </button>
+          <button 
+            id="toggle-btn-night" 
+            className={`toggle-btn ${isDark ? 'active' : ''}`} 
+            onClick={() => toggleTheme(true)}
+          >
+            <span id="night-label" className="label">Nuit</span>
+            <span id="night-subtext" className="subtext">0 € d’électricité</span>
+          </button>
+        </div>
+        
+        <p id="hero-footer-id" className="hero-footer">
+          Oubliez le marché de l’énergie, la météo et les saisons : notre Smart Controller vous garantit zéro facture d’électricité pendant sept ans.
+        </p>
+      </div>
+    </div>
+  );
+}

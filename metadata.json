@@ -1,0 +1,6 @@
+{
+  "name": "Ran Electric",
+  "description": "Ran Electric - Sous-traitance spécialisée en électricité générale",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
