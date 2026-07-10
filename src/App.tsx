@@ -121,7 +121,9 @@ export default function App() {
       
       <div id="hero-content-id" className="hero-content">
         <h1 id="hero-title-id" className="hero-title">
-          Sous-traitance spécialisée en électricité générale pour professionnels
+          Sous-traitance spécialisée en{' '}
+          <span id="title-accent-id" className="title-accent">électricité générale</span>
+          {' '}pour professionnels
         </h1>
         
         <div id="theme-toggle-id" className="theme-toggle">
