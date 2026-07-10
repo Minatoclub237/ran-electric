@@ -121,7 +121,7 @@ export default function App() {
       
       <div id="hero-content-id" className="hero-content">
         <h1 id="hero-title-id" className="hero-title">
-          Sous-traitance spécialisée en électricité générale pour professionnels, grands groupes, promoteurs immobiliers et cabinet d’architecture.
+          Sous-traitance spécialisée en électricité générale pour professionnels
         </h1>
         
         <div id="theme-toggle-id" className="theme-toggle">
