@@ -209,7 +209,7 @@ export function SynapseSection() {
   }, [videoReady]);
 
   return (
-    <section ref={sectionRef} className="synapse" aria-label="Ran Electric — savoir-faire">
+    <section ref={sectionRef} id="apropos" className="synapse" aria-label="À propos de Ran Electric">
       {/* Sticky video background, scoped to this section only */}
       <div className="synapse-bg">
         <video

@@ -1,4 +1,4 @@
-import { Zap, Instagram, Linkedin, Facebook, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Linkedin, Facebook, Mail, Phone, MapPin } from "lucide-react";
 
 const COLUMNS = [
   {
@@ -30,10 +30,11 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-8">
           {/* Brand */}
           <div className="space-y-5">
-            <div className="flex items-center gap-2.5">
-              <Zap className="h-6 w-6 text-white" strokeWidth={2} />
+            <a href="#hero-section" onClick={(e) => { e.preventDefault(); document.getElementById('hero-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="flex items-center gap-2.5 w-fit group">
+              <img src="/logo-mark.webp" alt="Ran Electric" width={40} height={40}
+                className="h-10 w-10 rounded-[10px] object-cover shadow-[0_2px_10px_rgba(0,0,0,0.4)] ring-1 ring-white/10 transition-transform group-hover:-translate-y-0.5" />
               <span className="text-xl font-body font-semibold tracking-tight text-white">Ran Electric</span>
-            </div>
+            </a>
             <p className="text-sm text-white/55 font-body font-light leading-relaxed max-w-xs">
               Sous-traitance spécialisée en électricité générale, sécurité et bornes de recharge, en Alsace et partout en France.
             </p>

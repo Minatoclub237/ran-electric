@@ -173,7 +173,7 @@ interface FeaturesChessProps {
 
 const FeaturesChess = ({ onAction }: FeaturesChessProps) => {
   return (
-    <section className="py-24 px-6 md:px-16 lg:px-24">
+    <section id="realisations" className="py-24 px-6 md:px-16 lg:px-24">
       {/* Section header */}
       <div className="text-center mb-20 max-w-2xl mx-auto">
         <span className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-4">

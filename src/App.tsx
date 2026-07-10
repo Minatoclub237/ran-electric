@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent } from 'react';
 import { SynapseSection } from './components/SynapseSection';
 import { RanServices } from './components/RanServices';
 import { ContactSection } from './components/ContactSection';
@@ -83,6 +83,13 @@ export default function App() {
     }, 300);
   };
 
+  const scrollToId = (id: string) => (e: MouseEvent) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
     <div id="hero-section" className="hero">
@@ -94,7 +101,7 @@ export default function App() {
       </div>
       
       <nav id="navbar-id" className="navbar">
-        <div id="logo-container-id" className="logo-container">
+        <a id="logo-container-id" className="logo-container" href="#hero-section" onClick={scrollToId('hero-section')} aria-label="Ran Electric — retour en haut">
           <img
             id="logo-mark"
             className="logo-mark"
@@ -105,19 +112,16 @@ export default function App() {
             decoding="async"
           />
           <span id="brand-name-id" className="brand-name">Ran Electric</span>
-        </div>
+        </a>
 
         <div id="nav-links-id" className={`nav-links ${menuOpen ? 'active' : ''}`}>
-          <a id="nav-link-works" href="#">Comment ça marche</a>
-          <a id="nav-link-cases" href="#">Nos réalisations</a>
-          <a id="nav-link-about" href="#">À propos</a>
-          <a id="nav-link-careers" href="#">Carrières</a>
-          <a id="nav-link-resources" href="#">Ressources</a>
-          <a id="nav-link-customers" href="#">Clients</a>
-          <button id="cta-drawer" className="cta-button drawer-cta">Devis instantané</button>
+          <a id="nav-link-about" href="#apropos" onClick={scrollToId('apropos')}>À propos</a>
+          <a id="nav-link-cases" href="#realisations" onClick={scrollToId('realisations')}>Nos réalisations</a>
+          <a id="nav-link-faq" href="#faq" onClick={scrollToId('faq')}>FAQ</a>
+          <button id="cta-drawer" className="cta-button drawer-cta" onClick={scrollToId('contact')}>Devis instantané</button>
         </div>
 
-        <button id="cta-navbar" className="cta-button nav-cta">Devis instantané</button>
+        <button id="cta-navbar" className="cta-button nav-cta" onClick={scrollToId('contact')}>Devis instantané</button>
         
         <div 
           id="hamburger-id" 
