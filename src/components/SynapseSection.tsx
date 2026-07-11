@@ -203,15 +203,24 @@ export function SynapseSection() {
 
         // Cinematic 3D paragraph fade in/out.
         if (cinematicInnerRef.current) {
-          const yVal = -110 * clamp(progress / 0.7);
-          let cinOp = 0;
-          if (progress <= 0.1) cinOp = 0;
-          else if (progress <= 0.26) cinOp = (progress - 0.1) / 0.16;
-          else if (progress <= 0.5) cinOp = 1;
-          else if (progress <= 0.72) cinOp = 1 - (progress - 0.5) / 0.22;
-          else cinOp = 0;
-          cinematicInnerRef.current.style.transform = `rotateX(20deg) translateY(${yVal}px) translateZ(15px)`;
-          cinematicInnerRef.current.style.opacity = String(clamp(cinOp));
+          const narrow = window.innerWidth <= 768;
+          if (narrow) {
+            // On phones the 3D tilt makes the lower items overflow the viewport
+            // (and get clipped), and the fade-out can hide info mid-read. Keep it
+            // flat and simply fade it in once — so ALL the text stays readable.
+            cinematicInnerRef.current.style.transform = 'none';
+            cinematicInnerRef.current.style.opacity = String(clamp((progress - 0.05) / 0.12));
+          } else {
+            const yVal = -110 * clamp(progress / 0.7);
+            let cinOp = 0;
+            if (progress <= 0.1) cinOp = 0;
+            else if (progress <= 0.26) cinOp = (progress - 0.1) / 0.16;
+            else if (progress <= 0.5) cinOp = 1;
+            else if (progress <= 0.72) cinOp = 1 - (progress - 0.5) / 0.22;
+            else cinOp = 0;
+            cinematicInnerRef.current.style.transform = `rotateX(20deg) translateY(${yVal}px) translateZ(15px)`;
+            cinematicInnerRef.current.style.opacity = String(clamp(cinOp));
+          }
         }
 
         // Reveal the stats carousel.
