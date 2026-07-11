@@ -489,7 +489,7 @@ body.light-theme .hero-footer {
   display: flex;
   align-items: center;
   width: max-content;
-  animation: marquee-ltr 42s linear infinite;
+  animation: marquee-ltr 32s linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -519,6 +519,23 @@ body.light-theme .hero-footer {
   }
   to {
     transform: translateX(0);
+  }
+}
+
+/* Mobile: smaller logos + tighter gaps so more partners are on screen, and a
+   shorter loop so every partner cycles through quickly. */
+@media (max-width: 768px) {
+  .partner-logo {
+    height: 24px;
+    margin-right: 30px;
+    opacity: 0.9;
+  }
+  .marquee-track {
+    animation-duration: 20s;
+  }
+  .marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   }
 }
 

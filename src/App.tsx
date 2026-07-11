@@ -183,7 +183,8 @@ export default function App() {
               className="partner-logo"
               src={p.src}
               alt={p.alt}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               draggable={false}
               aria-hidden={i >= PARTNERS.length}
             />
